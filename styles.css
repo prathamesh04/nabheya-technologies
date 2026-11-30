@@ -1121,10 +1121,8 @@ h3 {
   font-size: 0.78rem;
 }
 
-/* Reveal animation */
+/* Reveal animation — visible by default; GSAP hides only when it is running */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .reveal.is-visible {

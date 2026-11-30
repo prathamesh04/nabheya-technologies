@@ -146,6 +146,36 @@
     );
   });
 
+  /* Safety net: if ScrollTrigger misses an element, still show it on mobile */
+  if ("IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          if (parseFloat(getComputedStyle(el).opacity) < 0.1) {
+            gsap.to(el, { opacity: 1, y: 0, duration: 0.45, overwrite: "auto" });
+          }
+          if (el.hasAttribute("data-anim-lazy-image")) {
+            gsap.set(el, { clipPath: "inset(0% 0% 0% 0%)", scale: 1 });
+          }
+          revealObserver.unobserve(el);
+        });
+      },
+      { threshold: 0.05 }
+    );
+    gsap.utils.toArray(".reveal, [data-anim-lazy-image]").forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* Safety net: hero/CTA copy must never stay invisible on a slow mobile tab */
+  window.setTimeout(function () {
+    document.querySelectorAll(".hero-anim, .cta-anim, .title-line > span").forEach(function (el) {
+      if (parseFloat(getComputedStyle(el).opacity) < 0.1) {
+        gsap.set(el, { opacity: 1, clearProps: "transform" });
+      }
+    });
+  }, 3000);
+
   gsap.utils.toArray("[data-anim-lazy-image]").forEach(function (el) {
     gsap.fromTo(
       el,
