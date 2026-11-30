@@ -7,7 +7,10 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gsap = window.gsap;
   var ScrollTrigger = window.ScrollTrigger;
-  var animate = Boolean(gsap && ScrollTrigger && !reduceMotion);
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua);
+  var isIOSWebKit = isIOS && !/CriOS|FxiOS|OPiOS|EdgiOS/.test(ua);
+  var animate = Boolean(gsap && ScrollTrigger && !reduceMotion && !isIOSWebKit);
 
   if (animate) gsap.registerPlugin(ScrollTrigger);
 
